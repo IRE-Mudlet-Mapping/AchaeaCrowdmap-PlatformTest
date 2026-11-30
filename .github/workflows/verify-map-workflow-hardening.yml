@@ -1,0 +1,28 @@
+name: Verify map workflow hardening
+
+on:
+  pull_request:
+    branches: [development]
+    paths: [.github/workflows/verify-map-workflow-hardening.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  danger:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'codex/verify-map-workflow-hardening'
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: IRE-Mudlet-Mapping/CrowdmapPlatform/.github/workflows/danger.yml@e5a68ad25c744703d77a54fef91abadba2a08383
+  json-diff:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'codex/verify-map-workflow-hardening'
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    uses: IRE-Mudlet-Mapping/CrowdmapPlatform/.github/workflows/json-diff.yml@e5a68ad25c744703d77a54fef91abadba2a08383
