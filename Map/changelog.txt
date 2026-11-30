@@ -1,4 +1,5 @@
 changelog = {
+	[[Platform smoke test: adjust the name of room 3431.]],
 	[[Initial release.]],
 	[[Platform integration test: valid map metadata update.]],
 	[[Added Temple of War]],
