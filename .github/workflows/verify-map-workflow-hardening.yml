@@ -1,0 +1,40 @@
+name: Verify map workflow hardening
+
+on:
+  pull_request:
+    branches: [development]
+    paths: [.github/workflows/verify-map-workflow-hardening.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  danger:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'codex/verify-map-workflow-hardening'
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: IRE-Mudlet-Mapping/CrowdmapPlatform/.github/workflows/danger.yml@7e66bd7019a0263c759ba7447b48593254ee8401
+  json-diff:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'codex/verify-map-workflow-hardening'
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    uses: IRE-Mudlet-Mapping/CrowdmapPlatform/.github/workflows/json-diff.yml@7e66bd7019a0263c759ba7447b48593254ee8401
+  visual-diff:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'codex/verify-map-workflow-hardening'
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: IRE-Mudlet-Mapping/CrowdmapPlatform/.github/workflows/show-map-diffs.yml@7e66bd7019a0263c759ba7447b48593254ee8401
+    secrets:
+      CLOUDINARY_NAME: ${{ secrets.CLOUDINARY_NAME }}
+      CLOUDINARY_KEY: ${{ secrets.CLOUDINARY_KEY }}
+      CLOUDINARY_SECRET: ${{ secrets.CLOUDINARY_SECRET }}
